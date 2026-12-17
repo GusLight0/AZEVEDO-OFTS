@@ -172,6 +172,13 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
               priority
             />
             <ProductBadge badge={product.badge} discount={product.discount} />
+            {!product.inStock && (
+              <div className="absolute inset-0 flex items-center justify-center bg-black/30">
+                <span className="rounded-full bg-white px-3 py-1 text-xs font-600 text-gray-800">
+                  Estoque em breve
+                </span>
+              </div>
+            )}
             {!zoomed && (
               <button className="absolute top-3 right-3 w-8 h-8 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center text-gray-600 pointer-events-none">
                 <ZoomIn size={15} />

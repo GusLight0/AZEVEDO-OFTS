@@ -61,7 +61,7 @@ export function ProductCard({
           {!product.inStock && (
             <div className="absolute inset-0 flex items-center justify-center bg-black/30">
               <span className="rounded-full bg-white px-3 py-1 text-xs font-600 text-gray-800">
-                Esgotado
+                Estoque em breve
               </span>
             </div>
           )}

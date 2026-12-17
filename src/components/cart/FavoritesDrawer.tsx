@@ -120,7 +120,7 @@ export function FavoritesDrawer() {
                             }`}
                           >
                             <ShoppingCart size={12} />
-                            {product.inStock ? "Adicionar" : "Esgotado"}
+                            {product.inStock ? "Adicionar" : "Estoque em breve"}
                           </button>
                         )}
                         <button

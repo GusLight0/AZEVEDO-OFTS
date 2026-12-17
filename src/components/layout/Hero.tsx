@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -17,6 +17,18 @@ const mobileSlides = [
   "/images/carrosel/mobile/carrossel-3.png",
 ];
 
+const mobileViewportQuery = "(max-width: 767px)";
+
+function subscribeToViewport(callback: () => void) {
+  const mediaQuery = window.matchMedia(mobileViewportQuery);
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getIsMobileSnapshot() {
+  return window.matchMedia(mobileViewportQuery).matches;
+}
+
 const slideVariants = {
   enter: (direction: number) => ({
     x: direction > 0 ? "100%" : "-100%",
@@ -29,19 +41,15 @@ const slideVariants = {
 
 export function Hero() {
   const [current, setCurrent] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
+  const isMobile = useSyncExternalStore(
+    subscribeToViewport,
+    getIsMobileSnapshot,
+    () => false
+  );
   const [direction, setDirection] = useState(1);
   const touchStartX = useRef<number | null>(null);
   const slides = isMobile ? mobileSlides : desktopSlides;
   const activeIndex = current % slides.length;
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 767px)");
-    const updateViewport = () => setIsMobile(mediaQuery.matches);
-    updateViewport();
-    mediaQuery.addEventListener("change", updateViewport);
-    return () => mediaQuery.removeEventListener("change", updateViewport);
-  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
