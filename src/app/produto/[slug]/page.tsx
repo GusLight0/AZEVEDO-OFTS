@@ -298,7 +298,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
             </div>
             <div className="flex flex-wrap gap-2">
               {product.sizes.map((s) => {
-                const isUnavailable = s === "P" || s === "XGG";
+                const isUnavailable = s === "XGG";
                 return (
                   <button
                     key={s}

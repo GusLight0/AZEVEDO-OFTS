@@ -14,6 +14,8 @@ const placeholderSuggestions = [
   "camisa streetwear",
   "camisa casual",
   "camisa premium",
+  "bermuda jeans",
+  "bermuda sport",
 ];
 
 interface SearchBarProps {

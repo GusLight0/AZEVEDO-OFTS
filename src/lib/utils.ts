@@ -42,11 +42,17 @@ export function getColorClassName(color: string): string {
     Musgo: "bg-[#4b5320]",
     Bege: "bg-[#f5f5dc]",
     Marrom: "bg-[#5d4037]",
+    "Marrom Claro": "bg-[#8d6e63]",
+    "Cinza Claro": "bg-[#d1d5db]",
+    "Cinza Médio": "bg-[#9ca3af]",
+    "Cinza Escuro": "bg-[#4b5563]",
+    Grafite: "bg-[#374151]",
     "Off-white": "bg-[#faf9f6]",
     "Azul Marinho": "bg-[#000080]",
     "Azul Escuro": "bg-[#00008b]",
     "Vermelho": "bg-red-600",
     "Azul Claro": "bg-blue-300",
+    "Azul Médio": "bg-[#3b82f6]",
     Cinza: "bg-gray-400",
     "Preto com branco": "bg-gradient-to-br from-black to-white",
     "Azul-marinho com branco": "bg-gradient-to-br from-[#000080] to-white",
@@ -63,7 +69,7 @@ export function getColorClassName(color: string): string {
 }
 
 export function getAvailableProductSizes(sizes: string[]): string[] {
-  return sizes.filter((size) => size !== "P" && size !== "XGG");
+  return sizes.filter((size) => size !== "XGG");
 }
 
 export function calcDiscount(original: number, current: number): number {
